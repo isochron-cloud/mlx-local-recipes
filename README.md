@@ -18,14 +18,33 @@ Two separate environments keep the pre-release build away from the stable one.
 
 ## Requirements
 
-- Apple Silicon Mac. Kimi Linear alone fits in 48 GB of memory, Qwen4 at 6-bit wants 64 GB or more, and both at once want about 96 GB or more.
+- Apple Silicon Mac. Kimi Linear alone fits in 48 GB of memory. Qwen4 needs 64 GB with the 4-bit build, or 96 GB or more with the 6-bit build. Both models at once want 96 GB or more.
 - [Homebrew](https://brew.sh) (used to install [`uv`](https://github.com/astral-sh/uv) if it is missing).
 - About 75 GB of free disk for both models.
+
+## Which Qwen4 build
+
+| Your Mac's memory | Use | Download |
+|---|---|---|
+| 96 GB or more | 6-bit (default) | 46 GB |
+| 64 GB | 4-bit, text only | 31 GB |
+
+On a 64 GB Mac, macOS lets the GPU use only about 48 GB by default, so the 6-bit build plus its working memory spills into swap and slows to a crawl. The 4-bit text-only build ([mlx-community/Qwen4-35B-A3B-4bit-text](https://huggingface.co/mlx-community/Qwen4-35B-A3B-4bit-text)) leaves room: in one run it peaked at 31.5 GB of memory and generated 600 tokens at 80 tok/s (`mlx_lm.generate`, measured 2026-12-05 on the 128 GB MacBook Pro, not on a 64 GB machine). It drops image input and trades some quality for size; we have not measured its quality.
 
 ## Run it
 
 ```
 ./setup.sh
+```
+
+On a 64 GB Mac, use the smaller build for both setup and serving:
+
+```
+QWEN4_BUILD=4bit-text ./setup.sh
+```
+
+```
+QWEN4_BUILD=4bit-text ./serve-qwen4.sh
 ```
 
 ```
