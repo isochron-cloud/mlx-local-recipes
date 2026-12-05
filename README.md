@@ -2,12 +2,12 @@
 
 Two new open models, running locally on Apple Silicon through `mlx_lm.server`, each behind an OpenAI-compatible API.
 
-| Model | Released | Size on disk | Speed on an M5 Max (128 GB) |
+| Model | Released | Size on disk | Speed on a 16-inch MacBook Pro, M5 Max, 128 GB |
 |---|---|---|---|
 | [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B), 6-bit | 2026-12-03 | 46 GB | 0.9 s to first token, 60 tok/s |
 | [Kimi-Linear-48B-A3B-Instruct](https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct), 4-bit | 2025-10-30 | 28 GB | 3.7 s to first token, 121 tok/s |
 
-Speeds are from one run each of `bench.py`, a request capped at 600 tokens, both models loaded at the same time, measured 2026-12-05. Your numbers will vary.
+Speeds are from one run each of `bench.py`, a request capped at 600 tokens, both models loaded at the same time, measured 2026-12-05 on macOS Golden Gate 27.2.1. Your numbers will vary.
 
 ## Why it needs a recipe
 
